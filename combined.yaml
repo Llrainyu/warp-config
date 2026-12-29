@@ -193,7 +193,7 @@ proxy-providers:
       interval: 300
   vpngate-vless:
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Llrainyu/warp-config@main/jp-kr.yaml
+    url: https://testingcf.jsdelivr.net/gh/Llrainyu/warp-config@f4d5d0806cb2d6643a1763142505c76bdfb7e517/jp-kr.yaml
     interval: 21600
     path: ./providers/vpngate-vless.yaml
     override:
