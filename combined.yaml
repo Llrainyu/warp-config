@@ -183,6 +183,27 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
+  - name: 香港优选
+    type: url-test
+    use: [free1, free2, free3, free4, free5, free6]
+    filter: "(?i)香港|HK|Hong Kong|🇭🇰"
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 新加坡优选
+    type: url-test
+    use: [free1, free2, free3, free4, free5, free6]
+    filter: "(?i)新加坡|狮城|SG|Singapore|🇸🇬"
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 韩国优选
+    type: url-test
+    use: [free1, free2, free3, free4, free5, free6]
+    filter: "(?i)韩国|首尔|KR|Korea|Seoul|🇰🇷"
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
   - name: WARP优选
     type: fallback
     proxies: [WARP-1, WARP-2, WARP-3, WARP-4, WARP-5, WARP-6, WARP-7, WARP-8]
@@ -190,7 +211,7 @@ proxy-groups:
     interval: 300
   - name: 节点选择
     type: select
-    proxies: [自动优选, 日本优选, WARP优选]
+    proxies: [自动优选, 日本优选, 香港优选, 新加坡优选, 韩国优选, WARP优选]
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,节点选择
