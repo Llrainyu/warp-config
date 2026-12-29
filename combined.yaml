@@ -142,16 +142,43 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
+  free4:
+    type: http
+    url: https://lemonnova.github.io/free-clash-nodes/sub/asia.yaml
+    interval: 21600
+    path: ./providers/free4.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+  free5:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/jifeng250/free-nodes@main/clash.yaml
+    interval: 21600
+    path: ./providers/free5.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+  free6:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/itxve/fetch-clash-node@main/node/merge.yaml
+    interval: 21600
+    path: ./providers/free6.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
 proxy-groups:
   - name: 自动优选
     type: url-test
-    use: [free1, free2, free3]
+    use: [free1, free2, free3, free4, free5, free6]
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
   - name: 日本优选
     type: url-test
-    use: [free1, free2, free3]
+    use: [free1, free2, free3, free4, free5, free6]
     filter: "(?i)日本|东京|大阪|JP|Japan|Tokyo|Osaka|🇯🇵"
     url: https://www.gstatic.com/generate_204
     interval: 300
