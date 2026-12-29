@@ -135,7 +135,7 @@ proxy-providers:
       interval: 300
   free3:
     type: http
-    url: https://cdn.jsdelivr.net/gh/passionsu-su/free-nodes@main/clash/clash.yaml
+    url: https://cdn.jsdelivr.net/gh/passionsu-su/free-nodes@main/clash/meta.yaml
     interval: 21600
     path: ./providers/free3.yaml
     health-check:
