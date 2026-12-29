@@ -1,0 +1,162 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: true
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver: [1.1.1.1, 8.8.8.8]
+proxies:
+  - name: WARP-1
+    type: wireguard
+    server: 162.159.192.214
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:805f:7d80:75e8:15bc:93aa
+    private-key: qC8dVUDYmgRohygkZOVvQwVgs9j4yzPkkJHcNMwVRF4=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [199, 87, 115]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-2
+    type: wireguard
+    server: 162.159.193.214
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8d35:34cd:13c2:1a61:45e3
+    private-key: ME/Vj8/3UAnB6UDfmgUEcYfXQ0HG1yicxR2QlgXqzGU=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [0, 106, 79]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-3
+    type: wireguard
+    server: 162.159.195.214
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8e5b:db60:93f1:4709:9fbe
+    private-key: IE/MR5owEj61wloSDV6odd6qMPVNVMifK4R5kyFH9kw=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [200, 90, 141]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-4
+    type: wireguard
+    server: 162.159.192.214
+    port: 500
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:867c:a6b4:67c1:e6ea:f32b
+    private-key: 2OaR4zKR8sAJR+4EsW5ET2ZSEh4ByDIM2SHFlUB78Vc=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [231, 118, 54]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-5
+    type: wireguard
+    server: 162.159.192.214
+    port: 4500
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8bb9:4ceb:c1e1:e58a:8b72
+    private-key: cPOYyH/neXUe0pKGC28KR13yl/+dLiR+bJo+192SA1U=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [42, 167, 38]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-6
+    type: wireguard
+    server: 162.159.193.10
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:805a:d7c0:fe37:cb24:93f3
+    private-key: eJU6KPMnywL0e7t5Bxeif7BcT3uOasne0tvymbIO6Gc=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [67, 81, 85]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-7
+    type: wireguard
+    server: 162.159.195.10
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8205:db35:f20e:f462:4d8b
+    private-key: OHL5e0SezknT9e5vaPkvjKXxmfiBbbBp9lQN1nrVP2w=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [146, 250, 32]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-8
+    type: wireguard
+    server: engage.cloudflareclient.com
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:87d5:8e87:e778:a589:5bd2
+    private-key: 2AeuVG3D68B0aNPrMM/MlAvHpIfjdLs40FCKvoLiO38=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [214, 19, 113]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+proxy-providers:
+  free1:
+    type: http
+    url: https://lemonnova.github.io/free-clash-nodes/sub/auto.yaml
+    interval: 21600
+    path: ./providers/free1.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+  free2:
+    type: http
+    url: https://github.com/learnLi/free-nodes/releases/latest/download/list.meta.cn.yml
+    interval: 21600
+    path: ./providers/free2.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+  free3:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/passionsu-su/free-nodes@main/clash/clash.yaml
+    interval: 21600
+    path: ./providers/free3.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+proxy-groups:
+  - name: 自动优选
+    type: url-test
+    use: [free1, free2, free3]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: WARP优选
+    type: fallback
+    proxies: [WARP-1, WARP-2, WARP-3, WARP-4, WARP-5, WARP-6, WARP-7, WARP-8]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+  - name: 节点选择
+    type: select
+    proxies: [自动优选, WARP优选]
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
