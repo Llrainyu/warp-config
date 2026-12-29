@@ -175,7 +175,18 @@ proxy-providers:
     interval: 10800
     path: ./providers/vpngate-jp.yaml
     override:
-      dialer-proxy: 自动优选
+      dialer-proxy: WARP优选
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+  vpngate-jp-direct:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/naiwa2026/vpngate-jp-pool@main/jp.yaml
+    interval: 10800
+    path: ./providers/vpngate-jp-direct.yaml
+    override:
+      additional-prefix: "直连-"
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -221,6 +232,12 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
+  - name: 日本住宅直连
+    type: url-test
+    use: [vpngate-jp-direct]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
   - name: WARP优选
     type: fallback
     proxies: [WARP-1, WARP-2, WARP-3, WARP-4, WARP-5, WARP-6, WARP-7, WARP-8]
@@ -228,7 +245,7 @@ proxy-groups:
     interval: 300
   - name: 节点选择
     type: select
-    proxies: [自动优选, 日本住宅, 日本优选, 香港优选, 新加坡优选, 韩国优选, WARP优选]
+    proxies: [自动优选, 日本住宅, 日本住宅直连, 日本优选, 香港优选, 新加坡优选, 韩国优选, WARP优选]
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,节点选择
