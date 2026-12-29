@@ -25,7 +25,7 @@ proxies:
     dns: [1.1.1.1, 8.8.8.8]
   - name: WARP-2
     type: wireguard
-    server: 162.159.192.184
+    server: 162.159.193.214
     port: 2408
     ip: 172.16.0.2
     ipv6: 2606:4700:110:8d35:34cd:13c2:1a61:45e3
@@ -38,7 +38,7 @@ proxies:
     dns: [1.1.1.1, 8.8.8.8]
   - name: WARP-3
     type: wireguard
-    server: 162.159.192.227
+    server: 162.159.195.214
     port: 2408
     ip: 172.16.0.2
     ipv6: 2606:4700:110:8e5b:db60:93f1:4709:9fbe
@@ -49,10 +49,75 @@ proxies:
     mtu: 1280
     remote-dns-resolve: true
     dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-4
+    type: wireguard
+    server: 162.159.192.214
+    port: 500
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:867c:a6b4:67c1:e6ea:f32b
+    private-key: 2OaR4zKR8sAJR+4EsW5ET2ZSEh4ByDIM2SHFlUB78Vc=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [231, 118, 54]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-5
+    type: wireguard
+    server: 162.159.192.214
+    port: 4500
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8bb9:4ceb:c1e1:e58a:8b72
+    private-key: cPOYyH/neXUe0pKGC28KR13yl/+dLiR+bJo+192SA1U=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [42, 167, 38]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-6
+    type: wireguard
+    server: 162.159.193.10
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:805a:d7c0:fe37:cb24:93f3
+    private-key: eJU6KPMnywL0e7t5Bxeif7BcT3uOasne0tvymbIO6Gc=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [67, 81, 85]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-7
+    type: wireguard
+    server: 162.159.195.10
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8205:db35:f20e:f462:4d8b
+    private-key: OHL5e0SezknT9e5vaPkvjKXxmfiBbbBp9lQN1nrVP2w=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [146, 250, 32]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
+  - name: WARP-8
+    type: wireguard
+    server: engage.cloudflareclient.com
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:87d5:8e87:e778:a589:5bd2
+    private-key: 2AeuVG3D68B0aNPrMM/MlAvHpIfjdLs40FCKvoLiO38=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    reserved: [214, 19, 113]
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
 proxy-groups:
   - name: WARP优选
     type: fallback
-    proxies: [WARP-1, WARP-2, WARP-3]
+    proxies: [WARP-1, WARP-2, WARP-3, WARP-4, WARP-5, WARP-6, WARP-7, WARP-8]
     url: https://www.gstatic.com/generate_204
     interval: 300
 rules:
