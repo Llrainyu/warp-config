@@ -149,6 +149,13 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
+  - name: 日本优选
+    type: url-test
+    use: [free1, free2, free3]
+    filter: "(?i)日本|东京|大阪|JP|Japan|Tokyo|Osaka|🇯🇵"
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
   - name: WARP优选
     type: fallback
     proxies: [WARP-1, WARP-2, WARP-3, WARP-4, WARP-5, WARP-6, WARP-7, WARP-8]
@@ -156,7 +163,7 @@ proxy-groups:
     interval: 300
   - name: 节点选择
     type: select
-    proxies: [自动优选, WARP优选]
+    proxies: [自动优选, 日本优选, WARP优选]
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,节点选择
